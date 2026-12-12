@@ -19,14 +19,13 @@
  * exporta sync_report.json/csv y ofrece sincronizar proyectos OpenShot (.osp).
  */
 
-#include "mode_align.hpp"
+#include "cli_options.hpp"
 #include "console_ui.hpp"
-#include "ffmpeg_audio_analyzer.hpp"
+#include "media_ffmpeg.hpp"
 #include "openshot_common.hpp"
 #include "openshot_sync.hpp"
-#include "report_writer.hpp"
-#include "sync_calculator.hpp"
 #include "time_format.hpp"
+#include "types.hpp"
 
 #include <algorithm>
 #include <chrono>

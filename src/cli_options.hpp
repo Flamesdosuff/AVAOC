@@ -57,4 +57,7 @@ void print_help(const char* prog_name);
 bool parse_cli(int argc, char* argv[], CliOptions& opts);
 void resolve_default_paths(CliOptions& opts);
 
+int run_align_mode(const CliOptions& opts);
+int run_ordenar_mode(const CliOptions& opts);
+
 }

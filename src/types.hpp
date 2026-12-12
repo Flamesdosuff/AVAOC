@@ -112,4 +112,18 @@ struct OrdenarMediaItem {
     std::int64_t audio_bit_rate = 0;
 };
 
+SyncEntry compute_sync_entry(const AudioStartResult& primary,
+                             const AudioStartResult& secondary);
+
+class ReportWriter {
+public:
+    static bool write_json(const SyncReport& report,
+                           const std::filesystem::path& output_path,
+                           std::string& error_out);
+
+    static bool write_csv(const SyncReport& report,
+                          const std::filesystem::path& output_path,
+                          std::string& error_out);
+};
+
 }

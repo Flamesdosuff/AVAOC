@@ -19,7 +19,7 @@
  * y cada secundario, incluyendo posicion, recorte inicial, frames e instrucciones.
  */
 
-#include "sync_calculator.hpp"
+#include "types.hpp"
 #include "time_format.hpp"
 
 #include <cmath>

@@ -19,7 +19,7 @@
  * offsets y diagnosticos en sync_report.json y sync_report.csv.
  */
 
-#include "report_writer.hpp"
+#include "types.hpp"
 #include "time_format.hpp"
 
 #include <cstdio>

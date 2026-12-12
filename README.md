@@ -24,17 +24,18 @@ AVAOC/
 │   └── setup_ffmpeg_windows.ps1     # Script de 1 paso para descargar el SDK de FFmpeg x64 en Windows
 ├── src/
 │   ├── main.cpp                     # Punto de entrada minimalista: menú inicial y despacho de modo
-│   ├── cli_options.hpp/cpp          # Parseo de argumentos CLI, ayuda y resolución de carpetas
+│   ├── cli_options.hpp/cpp          # Parseo CLI, ayuda, rutas y declaraciones de modos
 │   ├── console_ui.hpp/cpp           # Menús de consola, prompts numéricos y selector de .osp
-│   ├── mode_align.hpp/cpp           # Flujo completo del modo Alinear (inputsvideos/ -> reportes + .osp)
-│   ├── mode_ordenar.hpp/cpp         # Flujo directo del modo Ordenar (ordenar/ -> segundos + layer + .osp)
-│   ├── types.hpp                    # Estructuras de configuración, análisis y reporte
+│   ├── mode_align.cpp               # Flujo completo del modo Alinear (inputsvideos/ -> reportes + .osp)
+│   ├── mode_ordenar.cpp             # Flujo directo del modo Ordenar (ordenar/ -> segundos + layer + .osp)
+│   ├── types.hpp                    # Estructuras principales + declaraciones de sync y reportes
 │   ├── time_format.hpp              # Conversión dBFS <-> lineal y formato MM:SS.mmm
 │   ├── audio_onset_detector.hpp/cpp # Detector streaming (filtro DC + RMS + confirmación + backtrack exacto)
-│   ├── ffmpeg_audio_analyzer.hpp/cpp# Decodificador RAII con libavformat/libavcodec/libswresample
-│   ├── media_probe.hpp/cpp          # Lector de dimensiones, FPS y duración con FFmpeg para Ordenar
-│   ├── sync_calculator.hpp/cpp      # Cálculo de offset de timeline, recorte inicial y frames
-│   ├── report_writer.hpp/cpp        # Exportador a sync_report.json y sync_report.csv
+│   ├── media_ffmpeg.hpp             # Declaraciones compartidas para módulos FFmpeg
+│   ├── ffmpeg_audio_analyzer.cpp    # Decodificador RAII con libavformat/libavcodec/libswresample
+│   ├── media_probe.cpp              # Lector de dimensiones, FPS y duración con FFmpeg para Ordenar
+│   ├── sync_calculator.cpp          # Cálculo de offset de timeline, recorte inicial y frames
+│   ├── report_writer.cpp            # Exportador a sync_report.json y sync_report.csv
 │   ├── json_value.hpp/cpp           # Parser/escritor JSON ordenado sin pérdida para archivos .osp
 │   ├── openshot_common.hpp/cpp      # Utilidades OpenShot: orden alfanumérico, layers (1,2,3...), clips y guardado
 │   ├── openshot_sync.hpp/cpp        # Validación y sincronización por offset de audio en .osp
@@ -244,17 +245,18 @@ AVAOC/
 │   └── setup_ffmpeg_windows.ps1     # 1-step script to download the FFmpeg x64 shared dev SDK on Windows
 ├── src/
 │   ├── main.cpp                     # Minimal entry point: startup menu and mode dispatch
-│   ├── cli_options.hpp/cpp          # CLI argument parsing, help text, and default path resolution
+│   ├── cli_options.hpp/cpp          # CLI argument parsing, help text, paths, and mode declarations
 │   ├── console_ui.hpp/cpp           # Console menus, numeric prompts, and .osp project picker
-│   ├── mode_align.hpp/cpp           # Full Align mode workflow (inputsvideos/ -> reports + .osp)
-│   ├── mode_ordenar.hpp/cpp         # Direct Ordenar mode workflow (ordenar/ -> seconds + layer + .osp)
-│   ├── types.hpp                    # Configuration, analysis, and report data structures
+│   ├── mode_align.cpp               # Full Align mode workflow (inputsvideos/ -> reports + .osp)
+│   ├── mode_ordenar.cpp             # Direct Ordenar mode workflow (ordenar/ -> seconds + layer + .osp)
+│   ├── types.hpp                    # Core data structures + sync and report declarations
 │   ├── time_format.hpp              # dBFS <-> linear conversions and MM:SS.mmm formatting
 │   ├── audio_onset_detector.hpp/cpp # Streaming detector (DC filter + RMS + confirmation + sample backtracking)
-│   ├── ffmpeg_audio_analyzer.hpp/cpp# RAII decoder using libavformat/libavcodec/libswresample
-│   ├── media_probe.hpp/cpp          # FFmpeg metadata prober (resolution, FPS, duration) for Ordenar
-│   ├── sync_calculator.hpp/cpp      # Timeline offset, head-trim, and frame-count calculations
-│   ├── report_writer.hpp/cpp        # Exporters for sync_report.json and sync_report.csv
+│   ├── media_ffmpeg.hpp             # Shared declarations for FFmpeg modules
+│   ├── ffmpeg_audio_analyzer.cpp    # RAII decoder using libavformat/libavcodec/libswresample
+│   ├── media_probe.cpp              # FFmpeg metadata prober (resolution, FPS, duration) for Ordenar
+│   ├── sync_calculator.cpp          # Timeline offset, head-trim, and frame-count calculations
+│   ├── report_writer.cpp            # Exporters for sync_report.json and sync_report.csv
 │   ├── json_value.hpp/cpp           # Lossless ordered JSON parser/serializer for .osp files
 │   ├── openshot_common.hpp/cpp      # Shared OpenShot helpers (natural sort, layer 1..N, clip/file builders, save)
 │   ├── openshot_sync.hpp/cpp        # OpenShot (.osp) validation and audio-offset timeline sync

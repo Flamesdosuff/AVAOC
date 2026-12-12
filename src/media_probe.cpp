@@ -19,7 +19,7 @@
  * usados al construir entradas validas de OpenShot (.osp).
  */
 
-#include "media_probe.hpp"
+#include "media_ffmpeg.hpp"
 
 #include <memory>
 #include <string>

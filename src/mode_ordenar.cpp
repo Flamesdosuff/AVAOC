@@ -19,9 +19,9 @@
  * pide segundos por archivo y numero de layer (1, 2, 3...) y acomoda todo en orden alfanumerico.
  */
 
-#include "mode_ordenar.hpp"
+#include "cli_options.hpp"
 #include "console_ui.hpp"
-#include "media_probe.hpp"
+#include "media_ffmpeg.hpp"
 #include "openshot_common.hpp"
 #include "openshot_ordenar.hpp"
 #include "time_format.hpp"

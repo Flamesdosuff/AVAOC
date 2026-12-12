@@ -15,15 +15,30 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  *
- * Declaracion del flujo del modo Alinear (analisis de inputsvideos/, reportes y sincronizacion .osp).
+ * Declaraciones de los modulos basados en FFmpeg: analizador de inicio de audio
+ * (ffmpeg_audio_analyzer.cpp) y lector de metadatos multimedia (media_probe.cpp).
  */
 
 #pragma once
 
-#include "cli_options.hpp"
+#include "types.hpp"
+
+#include <filesystem>
+#include <string>
 
 namespace vaa {
 
-int run_align_mode(const CliOptions& opts);
+class FFmpegAudioAnalyzer {
+public:
+    static AudioStartResult analyze_file(const std::filesystem::path& file_path,
+                                         const DetectorConfig& config);
+
+    static std::string ffmpeg_version_string();
+};
+
+class MediaProbe {
+public:
+    static OrdenarMediaItem probe_file(const std::filesystem::path& file_path);
+};
 
 }

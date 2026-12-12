@@ -21,8 +21,6 @@
 
 #include "cli_options.hpp"
 #include "console_ui.hpp"
-#include "mode_align.hpp"
-#include "mode_ordenar.hpp"
 
 #include <iostream>
 #include <string>

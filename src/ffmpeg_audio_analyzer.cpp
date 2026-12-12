@@ -19,7 +19,7 @@
  * a PCM mono Float32 respetando timestamps reales y alimenta al detector de inicio de audio.
  */
 
-#include "ffmpeg_audio_analyzer.hpp"
+#include "media_ffmpeg.hpp"
 #include "audio_onset_detector.hpp"
 
 #include <cmath>

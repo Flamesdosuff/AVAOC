@@ -24,7 +24,6 @@
 #include "openshot_common.hpp"
 #include "openshot_ordenar.hpp"
 #include "openshot_sync.hpp"
-#include "sync_calculator.hpp"
 #include "time_format.hpp"
 #include "types.hpp"
 

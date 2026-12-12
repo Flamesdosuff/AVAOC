@@ -40,9 +40,7 @@ add_library(avaoc_core STATIC
     src/time_format.hpp
     src/audio_onset_detector.hpp
     src/audio_onset_detector.cpp
-    src/sync_calculator.hpp
     src/sync_calculator.cpp
-    src/report_writer.hpp
     src/report_writer.cpp
     src/json_value.hpp
     src/json_value.cpp
@@ -61,13 +59,10 @@ add_executable(AVAOC
     src/cli_options.cpp
     src/console_ui.hpp
     src/console_ui.cpp
-    src/mode_align.hpp
     src/mode_align.cpp
-    src/mode_ordenar.hpp
     src/mode_ordenar.cpp
-    src/ffmpeg_audio_analyzer.hpp
+    src/media_ffmpeg.hpp
     src/ffmpeg_audio_analyzer.cpp
-    src/media_probe.hpp
     src/media_probe.cpp
 )
 target_link_libraries(AVAOC PRIVATE avaoc_core FFmpeg::FFmpeg)
